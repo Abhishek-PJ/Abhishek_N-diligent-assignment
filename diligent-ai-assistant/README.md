@@ -58,6 +58,9 @@ diligent-ai-assistant/
 └── src/
     ├── server.js         # Express server entry point
     │
+    ├── public/
+    │   └── index.html    # Chat UI (single page application)
+    │
     ├── data/
     │   └── knowledge.js  # Mock vector database (8 HR policy records)
     │
@@ -73,7 +76,8 @@ diligent-ai-assistant/
 
 | File | Purpose |
 |------|---------|
-| `server.js` | Express application setup, middleware, route mounting |
+| `server.js` | Express application setup, middleware, route mounting, static file serving |
+| `index.html` | Chat UI with message input, send button, and conversation display |
 | `knowledge.js` | Knowledge base array with policy documents (id, title, content, keywords) |
 | `retriever.js` | Tokenization and similarity scoring for document retrieval |
 | `llm.js` | Template-based response generation using retrieved context |
@@ -105,6 +109,20 @@ The server will start on `http://localhost:3000`.
 
 ---
 
+## Usage
+
+### Web Interface
+
+Open `http://localhost:3000` in your browser to access the chat UI.
+
+Features:
+- Text input for questions
+- Send button (or press Enter)
+- Conversation history display
+- Source attribution for each response
+
+---
+
 ## API Documentation
 
 ### Base URL
@@ -115,16 +133,15 @@ http://localhost:3000
 
 ### Endpoints
 
-#### Health Check
+#### Chat UI
 
 ```
 GET /
 ```
 
-**Response:**
-```
-AI Assistant running
-```
+Serves the chat interface (index.html)
+
+#### Chat API
 
 #### Chat Endpoint
 
